@@ -1,3 +1,4 @@
+import { useStorageState } from '@/hooks/useStorageState'
 import {
   createContext,
   Dispatch,
@@ -21,6 +22,8 @@ export const AuthContext = createContext<{
   register: ({ email, password, userName, profileUrl }: AuthContextProps) => void
   user: AuthContextProps | null
   isAuthenticated?: boolean
+  session?: string | null
+  isLoading: boolean
   setUser: Dispatch<SetStateAction<AuthContextProps | null>>
   setIsAuthenticated: Dispatch<SetStateAction<boolean | undefined>>
 }>({
@@ -28,6 +31,8 @@ export const AuthContext = createContext<{
   logout: () => null,
   register: () => null,
   user: null,
+  session: null,
+  isLoading: false,
   isAuthenticated: false,
   setUser: () => null,
   setIsAuthenticated: () => null,
@@ -36,6 +41,7 @@ export const AuthContext = createContext<{
 export function AuthContextProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<AuthContextProps | null>(null)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>(undefined)
+  const [[isLoading, session], setSession] = useStorageState('session')
 
   useEffect(() => {
     // onAuthStateChanged
@@ -47,11 +53,14 @@ export function AuthContextProvider({ children }: PropsWithChildren) {
 
   const login = async ({ email, password }: AuthContextProps) => {
     try {
+      // Perform sign-in logic here
+      setSession('xxx')
     } catch (error) {}
   }
 
   const logout = async () => {
     try {
+      setSession(null)
     } catch (error) {}
   }
   const register = async ({ email, password, userName, profileUrl }: AuthContextProps) => {
@@ -61,7 +70,17 @@ export function AuthContextProvider({ children }: PropsWithChildren) {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated, login, logout, register, setUser, setIsAuthenticated }}
+      value={{
+        user,
+        isAuthenticated,
+        login,
+        logout,
+        register,
+        setUser,
+        setIsAuthenticated,
+        session,
+        isLoading,
+      }}
     >
       {children}
     </AuthContext.Provider>
