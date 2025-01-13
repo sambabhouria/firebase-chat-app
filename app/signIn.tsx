@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar'
 import React, { useRef, useState } from 'react'
 import { Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
+import CustomKeyboardView from '@/components/CustomKeyboardView'
 import Loading from '@/components/Loading'
 import { Octicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
@@ -27,7 +28,7 @@ const SignIn = (props: Props) => {
   }
 
   return (
-    <View className="flex-1">
+    <CustomKeyboardView>
       <StatusBar style="dark" />
       {/* sign in image */}
       <View style={styles.contentWrapper} className="flex-1 gap-12">
@@ -99,15 +100,7 @@ const SignIn = (props: Props) => {
                 </TouchableOpacity>
               )}
             </View>
-            <TouchableOpacity
-              onPress={handleLogin}
-              style={{ height: hp(6.5) }}
-              className="bg-indigo-500 rounded-xl justify-center items-center"
-            >
-              <Text style={{ fontSize: hp(2.7) }} className="text-white font-bold tracking-wider">
-                Sign In
-              </Text>
-            </TouchableOpacity>
+
             {/* sign up text */}
             <View className="flex-row justify-center">
               <Text style={{ fontSize: hp(1.8) }} className="font-semibold text-neutral-500">
@@ -122,7 +115,7 @@ const SignIn = (props: Props) => {
           </View>
         </View>
       </View>
-    </View>
+    </CustomKeyboardView>
   )
 }
 
@@ -130,7 +123,7 @@ export default SignIn
 
 const styles = StyleSheet.create({
   image: {
-    height: hp(12),
+    height: hp(25),
     resizeMode: 'contain',
   },
   contentWrapper: {
