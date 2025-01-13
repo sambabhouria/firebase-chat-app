@@ -1,14 +1,16 @@
 import React from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, StyleSheet, View } from 'react-native'
 
-const Home = () => {
+type Props = {}
+
+const StartPage = (props: Props) => {
   return (
-    <View>
-      <Text className="font-semibold">Home</Text>
+    <View className="flex-1 justify-center items-center">
+      <ActivityIndicator size={'large'} color="gray" />
     </View>
   )
 }
 
-export default Home
+export default StartPage
 
 const styles = StyleSheet.create({})
