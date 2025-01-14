@@ -31,7 +31,7 @@ const SignIn = (props: Props) => {
       setLoading(true)
       const response = await login({ email: emailRef.current, password: passwordRef.current })
       if (!response?.success) {
-        Alert.alert('Sign In', 'You are successfuly logged in')
+        Alert.alert('Sign In', 'Wrong Email or Password')
       }
     } catch (error: any) {
       Alert.alert('Sign In', error?.message)

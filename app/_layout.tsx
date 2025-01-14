@@ -7,6 +7,8 @@ import { AuthContextProvider, useAuth } from '@/context/authContext'
 import React, { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 
+import { MenuProvider } from 'react-native-popup-menu'
+
 type Props = {}
 
 const MainLayout = () => {
@@ -32,9 +34,11 @@ const MainLayout = () => {
 }
 const RootLayout = (props: Props) => {
   return (
-    <AuthContextProvider>
-      <MainLayout />
-    </AuthContextProvider>
+    <MenuProvider>
+      <AuthContextProvider>
+        <MainLayout />
+      </AuthContextProvider>
+    </MenuProvider>
   )
 }
 

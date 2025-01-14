@@ -79,24 +79,19 @@ export function AuthContextProvider({ children }: PropsWithChildren) {
       }
     })
     return unsub
-  }, [])
+  }, [isAuthenticated])
 
   const updateUserData = async (userId: string) => {
     const docRef = doc(db, 'users', userId)
     const docSnap = await getDoc(docRef)
     if (docSnap.exists()) {
       let data = docSnap.data()
-      console.log('🚀 ~ updateUserData ~ data:', data)
-      console.log('🚀 ~ updateUserData ~ user:', user)
-
       user && setUser({ ...user, photoURL: data?.profileUrl, uid: data?.userId })
     }
   }
 
   const login = async ({ email, password }: AuthContextProps) => {
     try {
-      // Perform sign-in logic here
-      // setSession('xxx')
       const response = await signInWithEmailAndPassword(auth, email, password)
       return {
         success: true,

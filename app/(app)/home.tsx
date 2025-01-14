@@ -1,6 +1,6 @@
 import { useAuth } from '@/context/authContext'
 import React from 'react'
-import { Button, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 
 type Props = {}
 
@@ -10,9 +10,11 @@ const Home = (props: Props) => {
     await logout()
   }
   return (
-    <View>
+    <View className="flex-1 bg-white">
       <Text>Home</Text>
-      <Button title="Sign Out" onPress={handleLogout} />
+      <TouchableOpacity onPress={handleLogout}>
+        <Text>log out</Text>
+      </TouchableOpacity>
     </View>
   )
 }
