@@ -4,6 +4,7 @@ import { Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } fro
 
 import CustomKeyboardView from '@/components/CustomKeyboardView'
 import Loading from '@/components/Loading'
+import { useAuth } from '@/context/authContext'
 import { Octicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import {
@@ -17,14 +18,26 @@ const SignIn = (props: Props) => {
   const router = useRouter()
   const emailRef = useRef('')
   const passwordRef = useRef('')
-  const [loading, setLoading] = useState()
+  const [loading, setLoading] = useState(false)
+
+  const { login } = useAuth()
 
   const handleLogin = async () => {
     if (!emailRef.current || !passwordRef.current) {
       Alert.alert('Sign In', 'Please fill all the fields!')
       return
     }
-    // login process
+    try {
+      setLoading(true)
+      const response = await login({ email: emailRef.current, password: passwordRef.current })
+      if (!response?.success) {
+        Alert.alert('Sign In', 'You are successfuly logged in')
+      }
+    } catch (error: any) {
+      Alert.alert('Sign In', error?.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -76,7 +89,7 @@ const SignIn = (props: Props) => {
                 style={{ fontSize: hp(1.8) }}
                 className="font-semibold text-right text-neutral-500"
               >
-                Forgot password ?{' '}
+                Forgot password ?
               </Text>
             </View>
             {/* submit button */}

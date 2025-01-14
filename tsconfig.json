@@ -3,7 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@firebase/auth": ["./node_modules/@firebase/auth/dist/index.rn.d.ts"]
     }
   },
   "include": [
@@ -13,6 +14,7 @@
     "expo-env.d.ts",
     "nativewind-env.d.ts",
     "app/_layout.tsx",
-    "app/index.tsx"
+    "app/index.tsx",
+    "firebaseConfig.ts"
   ]
 }

@@ -12,3 +12,4 @@ Hello everyone 👋, in this App we will build a fully functional chat app using
 1.  🚀 - Set up the project
 2.  🚀 - Sign in Screen
 3.  🚀 - Sign up Scree
+4.  🚀 - Firebase Authentication

@@ -2,25 +2,27 @@ import { StatusBar } from 'expo-status-bar'
 import React, { useRef, useState } from 'react'
 import { Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
+import CustomKeyboardView from '@/components/CustomKeyboardView'
 import Loading from '@/components/Loading'
+import { useAuth } from '@/context/authContext'
 import { Feather, Octicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen'
-import CustomKeyboardView from '@/components/CustomKeyboardView'
 
 type Props = {}
 
 const SignUp = (props: Props) => {
   const router = useRouter()
+  const { register } = useAuth()
   const emailRef = useRef('')
   const passwordRef = useRef('')
   const usernameRef = useRef('')
   const profileRef = useRef('')
 
-  const [loading, setLoading] = useState()
+  const [loading, setLoading] = useState(false)
 
   const handleRegister = async () => {
     if (!emailRef.current || !passwordRef.current || !usernameRef.current || !profileRef.current) {
@@ -28,6 +30,23 @@ const SignUp = (props: Props) => {
       return
     }
     // register process
+    setLoading(true)
+
+    try {
+      let response = await register({
+        email: emailRef.current,
+        password: passwordRef.current,
+        userName: usernameRef.current,
+        profileUrl: profileRef.current,
+      })
+      if (!response?.success) {
+        Alert.alert('Sing Up', response?.msg)
+      }
+    } catch (error) {
+      console.log('Error', error)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
