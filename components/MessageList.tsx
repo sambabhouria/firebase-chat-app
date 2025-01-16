@@ -1,15 +1,21 @@
+import { DocumentData } from 'firebase/firestore'
 import React from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { ScrollView, StyleSheet } from 'react-native'
+import MessageItem from './MessageItem'
 
 type Props = {
-  messages?: string
+  messages?: DocumentData[]
+  currentUser: any
 }
 
 const MessageList = (props: Props) => {
+  const { messages, currentUser } = props
   return (
-    <View>
-      <Text>MessageList</Text>
-    </View>
+    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 10 }}>
+      {messages?.map((message, index) => (
+        <MessageItem message={message} key={index} currentUser={currentUser} />
+      ))}
+    </ScrollView>
   )
 }
 

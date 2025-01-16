@@ -24,13 +24,13 @@ type Props = {
 const ChatItem = (props: Props) => {
   const { user, noBorder, router } = props
 
-  const opneChatRoom = () => router.push({ pathname: '/chatRoom', params: user })
+  const openChatRoom = () => router.push({ pathname: '/chatRoom', params: user })
   return (
     <TouchableOpacity
       className={`flex-row justify-between mx-4 items-center gap-3 mb-4 pb-2 ${
         noBorder ? '' : ' border-b border-b-neutral-200'
       }`}
-      onPress={opneChatRoom}
+      onPress={openChatRoom}
     >
       {/* <Image
         source={{ uri: user?.profileUrl }}
