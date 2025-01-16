@@ -30,7 +30,6 @@ const ChatRoom = () => {
       auth: { currentUser },
     },
   } = useAuth()
-  console.log('🚀🚀 ~ ChatRoom ~ currentUser:', currentUser)
 
   const router = useRouter()
   const [messages, setMessages] = useState<DocumentData[]>()

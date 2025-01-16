@@ -1,7 +1,10 @@
-import { blurhash } from '@/utils/common'
+import { useAuth } from '@/context/authContext'
+import { db } from '@/firebaseConfig'
+import { blurhash, getRoomId } from '@/utils/common'
 import { Image } from 'expo-image'
 import { Router } from 'expo-router'
-import React from 'react'
+import { collection, doc, DocumentData, onSnapshot, orderBy, query } from 'firebase/firestore'
+import React, { useEffect, useState } from 'react'
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import {
   heightPercentageToDP as hp,
@@ -23,8 +26,42 @@ type Props = {
 
 const ChatItem = (props: Props) => {
   const { user, noBorder, router } = props
-
+  const [lasMessages, setLastMessages] = useState<DocumentData | null>(null)
   const openChatRoom = () => router.push({ pathname: '/chatRoom', params: user })
+  const {
+    user: {
+      auth: { currentUser },
+    },
+  } = useAuth()
+
+  const renderTime = () => {
+    return <View></View>
+  }
+
+  const renderLastMessage = () => {
+    if (typeof lasMessages === 'undefined') return 'Loading...'
+    if (lasMessages) {
+      if (currentUser?.uid === lasMessages?.uid) return 'You ' + lasMessages
+      return lasMessages?.text
+    } else {
+      return 'Say Hi 👋'
+    }
+  }
+
+  useEffect(() => {
+    let roomId = getRoomId(user?.userId, currentUser?.uid)
+    const docRef = doc(db, 'rooms', roomId)
+    const messageRef = collection(docRef, 'messages')
+    const q = query(messageRef, orderBy('createdAt', 'desc'))
+    let unsub = onSnapshot(q, (snapshot) => {
+      let allMessages = snapshot.docs.map((doc) => {
+        return doc.data()
+      })
+      setLastMessages(allMessages[0] ? allMessages[0] : null)
+    })
+    return unsub
+  }, [])
+
   return (
     <TouchableOpacity
       className={`flex-row justify-between mx-4 items-center gap-3 mb-4 pb-2 ${
@@ -57,11 +94,11 @@ const ChatItem = (props: Props) => {
             {user?.userName}
           </Text>
           <Text style={{ fontSize: hp(1.6) }} className="font-medium text-neutral-500">
-            Time
+            {renderTime()}
           </Text>
         </View>
         <Text style={{ fontSize: hp(1.6) }} className="font-medium text-neutral-500">
-          Last message
+          {renderLastMessage()}
         </Text>
       </View>
     </TouchableOpacity>
