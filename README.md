@@ -14,3 +14,17 @@ Hello everyone 👋, in this App we will build a fully functional chat app using
 2.  🚀 - Sign in Screen
 3.  🚀 - Sign up Scree
 4.  🚀 - Firebase Authentication
+5.  🌐 - Firebase Messaging
+6.  🔥 - Responsiveness
+7.  💰 - TailwindCSS (Nativewind 4)
+8.  🦄 - Lottie Animations
+9.  🧾 - Image Caching
+10. 🪲 - Cross-Platform Compatibility
+
+# Firebase Fuctions:
+
+https://firebase.google.com/docs/firestore/manage-data/add-data?hl=fr#set_a_document
+
+# Firebase Queries:
+
+https://firebase.google.com/docs/firestore/query-data/queries?hl=fr#simple_queries
