@@ -1,6 +1,6 @@
 import { useAuth } from '@/context/authContext'
 import { db } from '@/firebaseConfig'
-import { blurhash, getRoomId } from '@/utils/common'
+import { blurhash, formatDate, getRoomId } from '@/utils/common'
 import { Image } from 'expo-image'
 import { Router } from 'expo-router'
 import { collection, doc, DocumentData, onSnapshot, orderBy, query } from 'firebase/firestore'
@@ -35,7 +35,10 @@ const ChatItem = (props: Props) => {
   } = useAuth()
 
   const renderTime = () => {
-    return <View></View>
+    if (lasMessages) {
+      let date = lasMessages?.createdAt
+      return formatDate(new Date(date?.seconds * 1000))
+    }
   }
 
   const renderLastMessage = () => {

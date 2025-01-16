@@ -20,7 +20,15 @@ import {
   Timestamp,
 } from 'firebase/firestore'
 import React, { useEffect, useRef, useState } from 'react'
-import { Alert, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  Alert,
+  Keyboard,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { heightPercentageToDP as hp } from 'react-native-responsive-screen'
 
 const ChatRoom = () => {
@@ -35,6 +43,7 @@ const ChatRoom = () => {
   const [messages, setMessages] = useState<DocumentData[]>()
   const textRef = useRef('') // usefull it's not reerender page every time we time somethings
   const inputRef = useRef<TextInput>(null)
+  const scrollViewRef = useRef<ScrollView>(null)
 
   const createRoomIfNotExists = async () => {
     // roomId
@@ -61,11 +70,18 @@ const ChatRoom = () => {
         email: currentUser?.email,
         createdAt: Timestamp.fromDate(new Date()),
       })
-      console.log('new document id', newDoc?.id)
     } catch (error: any) {
       Alert.alert('Message', error?.message)
     }
   }
+
+  const updateScrollView = () => {
+    setTimeout(() => {
+      scrollViewRef?.current?.scrollToEnd({ animated: true })
+    }, 100)
+  }
+
+  useEffect(() => updateScrollView(), [messages?.length])
 
   useEffect(() => {
     createRoomIfNotExists()
@@ -79,7 +95,12 @@ const ChatRoom = () => {
       })
       setMessages([...allMessages])
     })
-    return unsub
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', updateScrollView)
+
+    return () => {
+      unsub()
+      keyboardDidShowListener.remove()
+    }
   }, [])
   return (
     <CustomKeyboardView inChat={true}>
@@ -89,7 +110,11 @@ const ChatRoom = () => {
         <View className="h-3 border-b border-neutral-300" />
         <View className="flex-1 justify-between bg-neutral-100 overflow-visible">
           <View className="flex-1">
-            <MessageList messages={messages} currentUser={currentUser} />
+            <MessageList
+              scrollViewRef={scrollViewRef}
+              messages={messages}
+              currentUser={currentUser}
+            />
           </View>
           <View style={{ marginBottom: hp(3) }} className="pt-2">
             {/* <View className="flex-row justify-between items-center mx-3"> */}

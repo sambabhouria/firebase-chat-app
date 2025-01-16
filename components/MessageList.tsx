@@ -6,12 +6,17 @@ import MessageItem from './MessageItem'
 type Props = {
   messages?: DocumentData[]
   currentUser: any
+  scrollViewRef: React.RefObject<ScrollView>
 }
 
 const MessageList = (props: Props) => {
-  const { messages, currentUser } = props
+  const { messages, currentUser, scrollViewRef } = props
   return (
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 10 }}>
+    <ScrollView
+      ref={scrollViewRef}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingTop: 10 }}
+    >
       {messages?.map((message, index) => (
         <MessageItem message={message} key={index} currentUser={currentUser} />
       ))}

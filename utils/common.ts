@@ -6,3 +6,25 @@ export const getRoomId = (userId1: string, userId2: string) => {
   const roomId = sortedIds.join('-')
   return roomId
 }
+
+export const formatDate = (date: Date) => {
+  let day = date.getDate()
+  let monthNames = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apl',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ]
+  let month = monthNames[date.getMonth()]
+
+  let formattedDate = day + ' ' + month
+  return formattedDate
+}
