@@ -1,3 +1,4 @@
+import { UserType } from '@/@types'
 import ChatList from '@/components/ChatList'
 import { useAuth } from '@/context/authContext'
 import { userRef } from '@/firebaseConfig'
@@ -7,12 +8,6 @@ import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, StyleSheet, View } from 'react-native'
 
 import { heightPercentageToDP as hp } from 'react-native-responsive-screen'
-
-type UserType = {
-  profileUrl: string
-  userId: string
-  userName: string
-}
 
 const Home = () => {
   const { logout, user } = useAuth()

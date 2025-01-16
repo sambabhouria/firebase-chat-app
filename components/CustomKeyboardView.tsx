@@ -3,19 +3,37 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-na
 
 type Props = {
   children: ReactNode
+  inChat?: boolean
 }
 
 const ios = Platform.OS === 'ios'
 
-const CustomKeyboardView = ({ children }: Props) => {
+const CustomKeyboardView = ({ children, inChat }: Props) => {
+  let kavConfig = {}
+  let scrollViewConfig = {}
+  if (inChat) {
+    kavConfig = { keyboardVerticalOffset: 90 }
+    scrollViewConfig = { contentContainerStyle: { flex: 1 } }
+  }
+
   return (
     <KeyboardAvoidingView
       behavior={ios ? 'padding' : 'height'}
+      {...kavConfig}
       style={{
         flex: 1,
       }}
     >
-      <ScrollView style={{ flex: 1 }} bounces={false} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        // this push all items in the initially place
+        // contentContainerStyle={{
+        //   flex: 1,
+        // }}
+        {...scrollViewConfig}
+        style={{ flex: 1 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
         {children}
       </ScrollView>
     </KeyboardAvoidingView>
