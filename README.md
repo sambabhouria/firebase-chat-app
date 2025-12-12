@@ -6,9 +6,12 @@ Hello everyone 👋, in this App we will build a fully functional chat app using
 
 ![1](/1.png)
 ![2](/2.png)
-![3](/3.png)
+![3](/4.png)
 ![4](/3.png)
-![5](/3.png)
+![5](/5.png)
+![5](/6.png)
+![5](/7.png)
+![5](/8.png)
 
 ► Timestamps
 
